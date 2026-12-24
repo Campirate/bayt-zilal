@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://campirate.github.io/bayt-zilal/sitemap.xml
