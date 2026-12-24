@@ -124,3 +124,11 @@ footer{padding:1.5rem 0;text-align:center;color:var(--muted);font-size:.9rem}
 @media (max-width:1040px){.menu-btn{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--sand);flex-direction:column;padding:1rem;border-bottom:1px solid var(--line)}.menu-open .links{display:flex}}
 @media(max-width:700px){.estimate-layout,.reference-grid{grid-template-columns:1fr}.estimate-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.estimate-fields{grid-template-columns:1fr}}
+/* Live concept image and modular/removable option */
+.removable-note{font-size:.9rem;background:#ece4d7;border-inline-start:3px solid var(--gold);padding:12px;margin-bottom:0}
+.concept-card{margin-top:24px;padding:clamp(16px,3vw,28px);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.concept-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.concept-heading h3,.concept-heading p{margin:0}
+#est-render{width:100%;max-width:760px;height:auto;display:block;margin:auto;border-radius:10px}
+.concept-note{font-size:.88rem;color:var(--muted);margin:12px 0 0}
+#est-download:disabled{opacity:.45;cursor:not-allowed}

@@ -16,7 +16,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Bayt Zilal", "alternateName": "بيت ظلال", "url": "https://campirate.github.io/bayt-zilal/", "telephone": "+971562217692", "areaServed": {"@type": "Country", "name": "United Arab Emirates"}}</script>
 </head>
 <body>
@@ -184,17 +184,19 @@
     <label>عدد الفتحات المتطابقة<input id="est-qty" type="number" min="1" max="100" step="1" value="1" required></label>
     <label>المادة<select id="est-material"><option value="aluminium">ألمنيوم مطلي</option><option value="wood">خشب صلب</option><option value="wpc">خشب مركب WPC</option></select></label>
     <label>تعقيد النقش<select id="est-pattern"><option value="1">هندسي بسيط</option><option value="1.2">شبكة مفصلة</option><option value="1.45">نقش مخصص معقد</option></select></label>
-    <label>نوع الساتر<select id="est-type"><option value="1">لوح ثابت</option><option value="1.3">مفصلي أو منزلق</option><option value="1.5">قابل للطي</option></select></label>
+    <label>نمط التصميم<select id="est-motif"><option value="star">نجمة ثمانية</option><option value="diamond">معيّن وحلقة</option><option value="hex">سداسي</option><option value="turned">مشربية تقليدية</option><option value="custom">تصميم مرجعي (تمثيلي)</option></select></label>
+    <label>لون التشطيب<select id="est-finish"><option value="natural">طبيعي / برونزي</option><option value="sand">رملي</option><option value="charcoal">فحمي</option><option value="ivory">عاجي</option></select></label>
+    <label>نوع الساتر<select id="est-type"><option value="1.15">لوح معياري قابل للفك</option><option value="1.3">مفصلي أو منزلق — قابل للفك</option><option value="1.5">قابل للطي والفك</option></select></label>
     <label>التعرض للرياح<select id="est-exposure"><option value="unknown">غير معروف</option><option value="covered">مغطى أو محمي</option><option value="outdoor">خارجي مكشوف</option><option value="high">مرتفع أو ساحلي أو رياح قوية</option></select></label>
     <label>الدعم المقترح<select id="est-support"><option value="unknown">غير معروف</option><option value="wall">جدار أو عمود (غير متحقق)</option><option value="rail">درابزين قائم (غير متحقق)</option><option value="freestanding">إطار مستقل</option></select></label>
     </div><label class="check"><input id="est-mesh" type="checkbox"> أضف تكلفة تقديرية لشبك الطيور</label>
     <label class="check"><input id="est-install" type="checkbox" checked> أضف تكلفة تركيب أساسية تقديرية</label>
     <label class="photo-label">صورة مرجعية (اختيارية)<input id="est-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="est-preview" hidden alt="صورتك المرجعية"><small id="est-photo-note">تبقى الصورة على جهازك ولا يتم تحليلها أو إرسالها تلقائياً. أرفقها في واتساب عند طلب السعر النهائي.</small>
-    </form><div class="estimate-result" aria-live="polite"><p class="eyebrow">ميزانية تقديرية • درهم</p><output id="est-total" dir="ltr">—</output><p id="est-area">—</p>
-    <div id="est-breakdown"></div><p class="estimate-notice">تقدير للتخطيط فقط بأسعار افتراضية غير مؤكدة من الموردين، وليس عرضاً ملزماً. لا يشمل الضريبة أو التوصيل أو الهندسة أو التصاريح أو صعوبة الوصول أو الأعمال الإنشائية الخاصة.</p>
+    <p class="removable-note"><strong>تصميم قابل للفك:</strong> ندرس ألواحاً معيارية وإطارات قابلة للصيانة وفك آمن، مع مثبتات تمنع التحرر غير المقصود. يتطلب الموقع المرتفع مراجعة مختص؛ لا تفترض إمكانية الفك الذاتي.</p></form><div class="estimate-result" aria-live="polite"><p class="eyebrow">ميزانية تقديرية • درهم</p><output id="est-total" dir="ltr">—</output><p id="est-area">—</p>
+    <div id="est-breakdown"></div><p class="estimate-notice">تقدير للتخطيط فقط يشمل مخصصاً لتغير التكاليف، بناءً على أسعار افتراضية غير مؤكدة من الموردين، وليس عرضاً ملزماً. لا يشمل الضريبة أو التوصيل أو الهندسة أو التصاريح أو صعوبة الوصول أو الأعمال الإنشائية الخاصة.</p>
     <h3>ملاحظات مراجعة المشروع</h3><ul id="est-flags"></ul>
     <p class="estimate-notice">لا يوجد اعتماد إنشائي. يجب مراجعة المقاسات والرياح والأحمال والدعامات والمثبتات والانحراف والمتانة والحريق والتصنيع لدى المختصين قبل التنفيذ.</p>
-    <a id="est-send" class="btn" href="#quote" target="_blank" rel="noopener">أرسل التقدير للمراجعة عبر واتساب</a></div></div>
+    <a id="est-send" class="btn" href="#quote" target="_blank" rel="noopener">أرسل التقدير للمراجعة عبر واتساب</a></div></div><section class="concept-card" aria-labelledby="concept-heading"><div class="concept-heading"><div><h3 id="concept-heading">معاينة التصميم</h3><p class="concept-note">تتحدث تلقائياً حسب المقاس والنقش والمادة والتشطيب.</p></div><button type="button" class="btn btn-outline btn-sm" id="est-download">تنزيل PNG</button></div><canvas id="est-render" width="1000" height="740" role="img" aria-label="معاينة تمثيلية لساتر قابل للفك">معاينة تصميم مفهومية</canvas><p class="concept-note" id="est-concept-caption" aria-live="polite"></p><p class="concept-note">تصور هندسي مبسط وليس صورة ذكاء اصطناعي أو مخطط تصنيع. النقش المرجعي يمثل نموذجاً عاماً ولا يحلل الصورة المرفقة. تقسيم الألواح توضيحي فقط؛ يجب التحقق من إمكانية الفك الآمن والأحمال والتثبيت قبل التنفيذ.</p></section>
     </div></section><section id="engineering" class="section"><div class="container"><h2>من التصميم إلى التصنيع</h2><p class="sub">كل مشروع يحتاج مراجعة موقع وتصميم قبل التصنيع.</p><div class="grid engineering-grid"><article class="style"><h3>الموقع والهيكل</h3><p>تحقق من الفتحات والدعامات ومسار الأحمال والرياح والوصلات والموافقات.</p></article><article class="style"><h3>المادة والأداء</h3><p>راجع نوع المادة والتمدد والتآكل والانحراف والطلاء والرطوبة والشبك والصيانة.</p></article><article class="style"><h3>التصنيع والتركيب</h3><p>تحقق من حدود الآلات والنقوش والوصلات والتفاوتات والتشطيب والنقل ورسومات الورشة.</p></article><article class="style"><h3>الاعتماد قبل الإنتاج</h3><p>لا يبدأ التصنيع قبل مراجعة المختص واعتماد المصنع والموافقات المطلوبة.</p></article></div><p><a href="https://www.dm.gov.ae/municipality-business/planning-and-construction/dubai-building-code-2/">كود دبي للبناء – بلدية دبي</a></p></div></section>
 <section id="how" class="section">
   <div class="container">
@@ -269,6 +271,6 @@
  
 <a class="wa-float" href="https://wa.me/971562217692" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
 <script src="script.js"></script>
-<script src="estimator.js" defer></script>
+<script src="estimator.js?v=3" defer></script>
 </body>
 </html>
