@@ -132,3 +132,6 @@ footer{padding:1.5rem 0;text-align:center;color:var(--muted);font-size:.9rem}
 #est-render{width:100%;max-width:760px;height:auto;display:block;margin:auto;border-radius:10px}
 .concept-note{font-size:.88rem;color:var(--muted);margin:12px 0 0}
 #est-download:disabled{opacity:.45;cursor:not-allowed}
+.concept-actions{display:flex;gap:8px;flex-wrap:wrap}
+#est-toggle:disabled{opacity:.45;cursor:not-allowed}
+.woven-swatch{height:130px;border-radius:8px;background:repeating-linear-gradient(45deg,transparent 0 5px,#9a6a3e 5px 8px,transparent 8px 12px),repeating-linear-gradient(-45deg,#d6b88d 0 5px,#a77847 5px 8px,#d6b88d 8px 12px)}
