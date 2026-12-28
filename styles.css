@@ -135,3 +135,19 @@ footer{padding:1.5rem 0;text-align:center;color:var(--muted);font-size:.9rem}
 .concept-actions{display:flex;gap:8px;flex-wrap:wrap}
 #est-toggle:disabled{opacity:.45;cursor:not-allowed}
 .woven-swatch{height:130px;border-radius:8px;background:repeating-linear-gradient(45deg,transparent 0 5px,#9a6a3e 5px 8px,transparent 8px 12px),repeating-linear-gradient(-45deg,#d6b88d 0 5px,#a77847 5px 8px,#d6b88d 8px 12px)}
+
+/* Heritage photography and architectural concepts */
+.hero-art img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 20px 50px #5a331b30}
+.hero-art figcaption{color:var(--muted);font-size:.82rem;text-align:center;margin-top:.65rem}
+.gallery-links{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1.25rem 0 0;font-weight:600}
+.heritage-grid,.concept-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.75rem;gap:20px}
+.heritage-grid .reference-card img{aspect-ratio:4/3}
+.heritage-grid .portrait-reference img{object-fit:contain;background:#d6c5ad}
+.concept-grid .reference-card a{display:block}
+.concept-grid .reference-card img{aspect-ratio:3/2}
+.reference-card figcaption strong{display:block;color:var(--ink);font-size:1rem;line-height:1.35}
+.reference-card figcaption br{display:none}
+.reference-card figcaption small{display:block;margin-top:.5rem;font-size:.75rem}
+.reference-card figcaption p{margin:.5rem 0;color:var(--muted);font-size:.9rem}
+@media(max-width:900px){.heritage-grid,.concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.heritage-grid,.concept-grid{grid-template-columns:1fr}.hero-art{max-width:none}.gallery-links{display:block}.gallery-links span{margin:0 .35rem}}
