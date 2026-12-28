@@ -151,3 +151,16 @@ footer{padding:1.5rem 0;text-align:center;color:var(--muted);font-size:.9rem}
 .reference-card figcaption p{margin:.5rem 0;color:var(--muted);font-size:.9rem}
 @media(max-width:900px){.heritage-grid,.concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.heritage-grid,.concept-grid{grid-template-columns:1fr}.hero-art{max-width:none}.gallery-links{display:block}.gallery-links span{margin:0 .35rem}}
+
+/* Materials: a balanced editorial grid of realistic finish studies. */
+#materials{scroll-margin-top:85px}
+.material-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:1.75rem}
+.material-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.material-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#cbbda6}
+.material-copy{padding:1.2rem 1.3rem 1.4rem}
+.material-copy h3{font-size:1.2rem;margin:0 0 .4rem}
+.material-copy p{font-size:.93rem;color:var(--muted);margin:0}
+.material-copy .material-character{font-weight:650;color:var(--wood-d);font-size:.87rem;margin-bottom:.65rem}
+.material-note{font-size:.85rem;max-width:860px}
+@media(max-width:850px){.material-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:540px){.material-grid{grid-template-columns:1fr}.material-copy{padding:1rem 1.1rem 1.2rem}}
