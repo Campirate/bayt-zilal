@@ -164,3 +164,31 @@ footer{padding:1.5rem 0;text-align:center;color:var(--muted);font-size:.9rem}
 .material-note{font-size:.85rem;max-width:860px}
 @media(max-width:850px){.material-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:540px){.material-grid{grid-template-columns:1fr}.material-copy{padding:1rem 1.1rem 1.2rem}}
+
+/* Expandable architectural reference gallery */
+#gallery{scroll-margin-top:85px}
+.heritage-grid{align-items:start}
+.heritage-example{min-width:0}
+.heritage-detail{padding:0;border:0}
+.heritage-detail>summary{list-style:none;display:block;padding:0;cursor:pointer;color:var(--ink);font-size:1rem}
+.heritage-detail>summary::-webkit-details-marker,.heritage-more>summary::-webkit-details-marker{display:none}
+.heritage-detail>summary:focus-visible,.heritage-more>summary:focus-visible{outline:3px solid var(--wood);outline-offset:-3px}
+.heritage-detail>summary img{transition:filter .2s}
+.heritage-detail>summary:hover img{filter:brightness(.93)}
+.heritage-title{display:block;padding:1rem 1rem .65rem}
+.heritage-place{display:block;font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:.25rem}
+.heritage-title strong{display:block;line-height:1.35;font-size:1.12rem;font-weight:700}
+.heritage-action{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--wood-d);font-size:.86rem;margin-top:.8rem}
+.heritage-action span,.heritage-more-icon{display:inline-block;width:.52rem;height:.52rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 .2rem .2rem}
+.heritage-detail[open] .heritage-action span,.heritage-more[open] .heritage-more-icon{transform:rotate(225deg);margin-bottom:-.2rem}
+.heritage-copy{padding:.2rem 1rem 1rem;border-top:1px solid var(--line)}
+.heritage-copy h3{font-family:inherit;font-size:.95rem;margin:1rem 0 .25rem}
+.heritage-copy p{font-size:.91rem;line-height:1.55;margin:0}
+.heritage-copy .heritage-source{font-size:.78rem;margin-top:1rem}
+.heritage-credit{margin:0;padding:0 1rem 1rem;font-size:.75rem;color:var(--muted);line-height:1.4}
+.heritage-more{padding:0;border:0;margin-top:1.5rem}
+.heritage-more>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:.65rem;width:max-content;max-width:100%;margin:auto;padding:.8rem 1.2rem;border-radius:8px;border:1px solid var(--wood);color:var(--wood-d);background:var(--card);font-size:.95rem}
+.heritage-more>summary:hover{background:var(--sand)}
+.heritage-more-open,.heritage-more[open] .heritage-more-closed{display:none}
+.heritage-more[open] .heritage-more-open{display:inline}
+.heritage-more[open] .heritage-grid{margin-top:1.5rem}
