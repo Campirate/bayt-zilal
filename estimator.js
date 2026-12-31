@@ -59,7 +59,7 @@
     notes.push(t('Wall attachment concept: verified substrate, approved brackets, bolted carrier and positively retained removable modules; not a drill-free guarantee.','تصور التثبيت: سطح داعم معتمد وحوامل وإطار مثبت بالبراغي ووحدات مؤمنة قابلة للفك؛ لا ضمان لعدم الحفر.'));
     if(mesh[1])notes.push(t('Bird mesh can change wind behavior; include it in the review.','يمكن للشبك تغيير تأثير الرياح؛ أدرجه في المراجعة.'));
     for(const note of notes){const li=document.createElement('li');li.textContent=note;flags.append(li)}
-    const msg=[t('Hello, please review my preliminary Bayt Zilal estimate.','مرحباً، أرجو مراجعة تقدير بيت ظلال الأولي.'), t('Dimensions','الأبعاد')+': '+w+' × '+h+' m; Qty: '+q+'; '+area.toFixed(2)+' m²',t('Material','المادة')+': '+selected('est-material'),t('Pattern','النقش')+': '+(glazed||woven?motifLabel:selected('est-pattern')+' / '+motifLabel),t('Finish','التشطيب')+': '+selected('est-finish'),t('Screen type','النوع')+': '+selected('est-type'),t('Exposure','التعرض')+': '+selected('est-exposure'),t('Support','الدعم')+': '+selected('est-support'),t('Mesh','الشبك')+': '+(mesh[1]?t('Yes','نعم'):t('No','لا')),t('Basic fitting','تركيب أساسي')+': '+(install[1]?t('Yes','نعم'):t('No','لا')),t('Budget only, not a quote','ميزانية فقط، ليست عرض سعر')+': '+money(...subtotal),...notes,t('Please advise final pricing and feasibility after review. I can attach a reference photo here.','يرجى تقديم السعر النهائي وقابلية التنفيذ بعد المراجعة. يمكنني إرفاق الصورة هنا.')].join('\n');
+    const msg=[t('Hello, please review my preliminary Bayt Al Zilal estimate.','مرحباً، أرجو مراجعة تقدير بيت الظلال الأولي.'), t('Dimensions','الأبعاد')+': '+w+' × '+h+' m; Qty: '+q+'; '+area.toFixed(2)+' m²',t('Material','المادة')+': '+selected('est-material'),t('Pattern','النقش')+': '+(glazed||woven?motifLabel:selected('est-pattern')+' / '+motifLabel),t('Finish','التشطيب')+': '+selected('est-finish'),t('Screen type','النوع')+': '+selected('est-type'),t('Exposure','التعرض')+': '+selected('est-exposure'),t('Support','الدعم')+': '+selected('est-support'),t('Mesh','الشبك')+': '+(mesh[1]?t('Yes','نعم'):t('No','لا')),t('Basic fitting','تركيب أساسي')+': '+(install[1]?t('Yes','نعم'):t('No','لا')),t('Budget only, not a quote','ميزانية فقط، ليست عرض سعر')+': '+money(...subtotal),...notes,t('Please advise final pricing and feasibility after review. I can attach a reference photo here.','يرجى تقديم السعر النهائي وقابلية التنفيذ بعد المراجعة. يمكنني إرفاق الصورة هنا.')].join('\n');
     link.href='https://wa.me/971562217692?text='+encodeURIComponent(msg);
     link.removeAttribute('aria-disabled');
     renderConcept(w,h,material,type);
@@ -153,11 +153,11 @@
     ctx.font='600 21px system-ui';ctx.textAlign='center';ctx.fillText(w.toFixed(2)+' m',W/2,y-40);
     strokeLine(x+fw+28,y,x+fw+28,y+fh);strokeLine(x+fw+19,y,x+fw+37,y);strokeLine(x+fw+19,y+fh,x+fw+37,y+fh);
     ctx.save();ctx.translate(x+fw+52,y+fh/2);ctx.rotate(-Math.PI/2);ctx.fillText(h.toFixed(2)+' m',0,0);ctx.restore();
-    ctx.textAlign='center';ctx.font='600 19px system-ui';ctx.fillText(t('BAYT ZILAL  •  CONCEPT ONLY','بيت ظلال  •  تصور فقط'),W/2,H-49);
+    ctx.textAlign='center';ctx.font='600 19px system-ui';ctx.fillText(t('BAYT AL ZILAL  •  CONCEPT ONLY','بيت الظلال  •  تصور فقط'),W/2,H-49);
     $('est-concept-caption').textContent=w.toFixed(2)+' × '+h.toFixed(2)+' m · '+(glazed?t('Framed glazing','زجاج مؤطر'):material==='rattan'?t('Rattan weave','راتان منسوج'):selected('est-motif'))+' · '+selected('est-finish')+' · '+(type?type+' '+t('central leaves — ','ضلف وسطية — ')+(opened?t('open','مفتوحة'):t('closed','مغلقة')):t('Fixed screen','ساتر ثابت'));
     canvas.setAttribute('aria-label',t('Front elevation concept: ','تصور واجهة: ')+$('est-concept-caption').textContent);
     download.disabled=false;
   }
-  download.addEventListener('click',()=>{if(download.disabled)return;const a=document.createElement('a');a.download='Bayt-Zilal-concept.png';a.href=canvas.toDataURL('image/png');a.click()});
+  download.addEventListener('click',()=>{if(download.disabled)return;const a=document.createElement('a');a.download='Bayt-Al-Zilal-concept.png';a.href=canvas.toDataURL('image/png');a.click()});
   update();
 })();

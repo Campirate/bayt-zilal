@@ -1,2 +1,2 @@
 # bayt-zilal
-Bayt Zilal (بيت ظلال) – heritage sun screens &amp; balcony dividers, Dubai/UAE website
+Bayt Al Zilal (بيت الظلال) – heritage sun screens &amp; balcony dividers, Dubai/UAE website
