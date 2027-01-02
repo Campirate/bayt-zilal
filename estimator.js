@@ -18,6 +18,8 @@
     const d = document.createElement('div'), a=document.createElement('span'), b=document.createElement('strong');
     a.textContent=label;b.textContent=value; b.dir='ltr'; d.append(a,b); return d;
   }
+  let emailSummary = '';
+  const emailButton = $('est-email');
   function update() {
     const w=Number($('est-width').value),h=Number($('est-height').value),q=Number($('est-qty').value);
     const material=$('est-material').value, glazed=material==='glass'||material==='frosted', woven=material==='rattan', type=Number($('est-type').value);
@@ -28,7 +30,7 @@
     box.replaceChildren(); flags.replaceChildren();
     if (!form.checkValidity() || !Number.isFinite(w*h*q) || !RATES[material] || !Number.isInteger(q) || ![0,1,2,4].includes(type)) {
       $('est-total').textContent='—';$('est-area').textContent=t('Enter valid dimensions and quantity.','أدخل الأبعاد والعدد بشكل صحيح.');
-      link.removeAttribute('href');link.setAttribute('aria-disabled','true');clearConcept();return;
+      link.removeAttribute('href');link.setAttribute('aria-disabled','true');emailSummary='';if(emailButton)emailButton.disabled=true;clearConcept();return;
     }
     const area=w*h*q, chargeArea=Math.max(w*h,0.75)*q;
     const panel=RATES[material].map(x=>x*chargeArea*pattern*1.15);
@@ -62,8 +64,17 @@
     const msg=[t('Hello, please review my preliminary Bayt Al Zilal estimate.','مرحباً، أرجو مراجعة تقدير بيت الظلال الأولي.'), t('Dimensions','الأبعاد')+': '+w+' × '+h+' m; Qty: '+q+'; '+area.toFixed(2)+' m²',t('Material','المادة')+': '+selected('est-material'),t('Pattern','النقش')+': '+(glazed||woven?motifLabel:selected('est-pattern')+' / '+motifLabel),t('Finish','التشطيب')+': '+selected('est-finish'),t('Screen type','النوع')+': '+selected('est-type'),t('Exposure','التعرض')+': '+selected('est-exposure'),t('Support','الدعم')+': '+selected('est-support'),t('Mesh','الشبك')+': '+(mesh[1]?t('Yes','نعم'):t('No','لا')),t('Basic fitting','تركيب أساسي')+': '+(install[1]?t('Yes','نعم'):t('No','لا')),t('Budget only, not a quote','ميزانية فقط، ليست عرض سعر')+': '+money(...subtotal),...notes,t('Please advise final pricing and feasibility after review. I can attach a reference photo here.','يرجى تقديم السعر النهائي وقابلية التنفيذ بعد المراجعة. يمكنني إرفاق الصورة هنا.')].join('\n');
     link.href='https://wa.me/971562217692?text='+encodeURIComponent(msg);
     link.removeAttribute('aria-disabled');
+    emailSummary=msg;if(emailButton)emailButton.disabled=false;
     renderConcept(w,h,material,type);
   }
+  if(emailButton)emailButton.addEventListener('click',()=>{
+    if(!emailSummary)return;
+    const quote=$('quote-form'),notes=quote.elements.namedItem('notes');
+    const separator='--- '+t('Preliminary estimate','التقدير الأولي')+' ---\n';
+    const existing=notes.value.split(separator)[0].trimEnd();
+    notes.value=(existing+'\n\n'+separator+emailSummary).trimStart();
+    $('quote').scrollIntoView({behavior:'smooth'});quote.elements.namedItem('name').focus({preventScroll:true});
+  });
   form.addEventListener('input',update);form.addEventListener('change',e=>{if(e.target.id==='est-motif'&&e.target.value==='custom'&&!e.target.disabled)$('est-pattern').value='1.45';update()});form.addEventListener('submit',e=>e.preventDefault());
   let objectUrl;
   $('est-photo').addEventListener('change',() => {
